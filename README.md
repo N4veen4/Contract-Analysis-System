@@ -39,36 +39,6 @@ Named Entity Recognition is the technique of categorizing unstrctured token word
 
 ---
 
-## Setup Steps & Installation
-
-### 1. Pre-requisites
-- **Python 3.8+** installed.
-- **Tesseract Engine (Optional for OCR)**:
-  - **Windows**: Install from [UB-Mannheim](https://github.com/UB-Mannheim/tesseract/wiki).
-  - *Note*: If OCR fails, manual text input and PDF extraction still work.
-
-### 2. Dependency Installation
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Downloading the Language Model
-Run:
-```bash
-python -m spacy download en_core_web_sm
-```
-
----
-
-## How to Run
-Initialize the backend server:
-```bash
-python app.py
-```
-Visit `http://localhost:5000` in your browser.
-
----
-
 ## Sample Input and Output Test
 **Paste the following input into the textbox directly:**
 
@@ -82,49 +52,9 @@ Visit `http://localhost:5000` in your browser.
 
 ---
 
-## Algorithm Snapshot
-```text
-START
-  IF request = POST:
-      IF uploaded = IMAGE:
-          TEXT = Generate via Tesseract-OCR
-      ELSE IF uploaded = PDF:
-          TEXT = Generate via PyPDF2 Engine
-      ELSE:
-          TEXT = Clean directly from variable
-          
-      ENTITIES = Dictionary Entity Payload
-      FOR tokens IN SpaCy(TEXT):
-          MAP relevant NER nodes to standard Legal Nodes
-          
-      CLAUSES = Blank Array Payload
-      FOR paragraph IN Split(TEXT):
-          CLASSIFICATION = Execute DistilBERT Zero-Shot (paragraph)
-          IF CLASSIFICATION > 45%:
-              Save to CLAUSES array
-              
-      RETURN JSON(TEXT, ENTITIES, CLAUSES)
-END
-```
-
----
-
 ## Future Enhancements
 - **Dataset Fine-Tuning**: Swapping the generic heuristic model for one fine-tuned on the CUAD (Contract Understanding Atticus Dataset) via deep PyTorch parameters.
 - **Tabular Data Detection**: Parsing financial amortization schedules natively from layout-aware PDF scrapers (like pdfplumber or LayoutLM).
 - **Postgres Caching**: Retaining long-term histories.
 
 ---
-
-## Viva Questions & Answers
-**Q: How does Zero-Shot Classification differ from traditional supervised classification?**
-*A: Traditional classification requires feeding a machine thousands of labeled examples (e.g., 5,000 "Termination Clauses") to teach the concept. Zero-Shot formulation uses pre-trained Natural Language Inference (NLI) knowledge to evaluate logical relationships ("Does this premise entail the label?") dynamically without prior rigid categorization.*
-
-**Q: Explain how PyTesseract converts an image to text?**
-*A: Tesseract processes the image tensor, converts it completely to grayscale, identifies high-contrast contour bounding boxes, slices these boxes into glyph shapes, and passes those shapes into an internal LSTM (Long Short-Term Memory) neural network to predict the specific alphabetical ASCII characters.*
-
-**Q: Why was Flask selected over Django for this college assignment?**
-*A: Flask is a micro-framework that adheres specifically to WSGI standards without imposing rigid ORM structures out of the box. This simplicity allows direct integration with ML models (SpaCy, Transformers) through a singular Python runtime, making API building rapid, isolated, and highly performant for a one-model workflow.*
-
-**Q: In your code, you subset the model classifications to only read the first 15 paragraphs. Why?**
-*A: Computation scale. Large transformer models perform heavy matrix calculations (Quadratic Attention matrix). Passing a 500-page document locally would immediately freeze a standard student CPU instance. Limiting the chunk payload guarantees functional speeds and demonstrates the pipeline conceptually accurately.*
