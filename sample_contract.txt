@@ -1,0 +1,27 @@
+NON-DISCLOSURE AGREEMENT (THIS "AGREEMENT")
+
+This Non-Disclosure Agreement is entered into as of January 15, 2024, by and between:
+1. JPMorgan Chase & Co. ("Disclosing Party")
+2. TechInnovate Solutions Inc. ("Receiving Party")
+
+1. PURPOSE
+The parties wish to explore a potential business relationship related to Artificial Intelligence in FinTech.
+
+2. PAYMENT TERMS
+TechInnovate Solutions Inc. shall be paid a consulting fee of $150,000.00 upon successful completion of the initial assessment module. All payments are due within 30 days of invoice receipt.
+
+3. CONFIDENTIALITY OBLIGATIONS
+The Receiving Party shall maintain the strictly confidential nature of all Proprietary Information disclosed by the Disclosing Party. This includes but is not limited to trade secrets, customer data, and internal algorithms. No disclosure to third parties is permitted without prior written consent.
+
+4. DURATION AND TERMINATION
+This Agreement shall operate for a total term of 3 years from the Effective Date. Either party may terminate this underlying contract immediately at will with a 15-day prior written formal notice to the other associate in the event of any material breach.
+
+5. LIABILITY AND INDEMNITY
+The Receiving Party shall be solely responsible and liable for any damages, losses, or costs arising from an unauthorized disclosure of Confidential Information. TechInnovate Solutions Inc. guarantees to provide a full warranty against data leaks during the duration of this term.
+
+6. GOVERNING LAW
+This agreement shall be governed by the laws of the State of New York.
+
+SIGNATURES:
+For JPMorgan Chase & Co.: ____________________
+For TechInnovate Solutions Inc.: ____________________

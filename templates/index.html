@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered legal document processing using NLP and OCR.">
+    <title>Contract Analysis System</title>
+    <!-- Link to custom vanilla CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Modern professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Advanced Dynamic Background for Premium Aesthetic -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <!-- Header -->
+        <header>
+            <h1>Contract Analysis System</h1>
+            <p>JPMorgan Scenario: AI-powered extraction & classification of legal entities.</p>
+        </header>
+
+        <!-- Input Interface Section -->
+        <section class="input-section glass-panel fade-in">
+            <h2>Input Document</h2>
+            <form id="analyze-form">
+                <!-- File Upload -->
+                <div class="form-group">
+                    <label for="file-upload">Upload PDF or Image (Scanned doc for OCR):</label>
+                    <input type="file" id="file-upload" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt">
+                </div>
+                
+                <div class="divider"><span>OR</span></div>
+                
+                <!-- Manual Text Input -->
+                <div class="form-group">
+                    <label for="text-input">Paste Contract Text Manually:</label>
+                    <textarea id="text-input" name="text" placeholder="e.g. This Non-Disclosure Agreement is entered into by Microsoft..."></textarea>
+                </div>
+                
+                <!-- Submission -->
+                <button type="submit" id="analyze-btn">
+                    <span class="btn-text">Analyze Contract</span>
+                    <div class="loader" id="btn-loader" style="display: none;"></div>
+                </button>
+            </form>
+            <div id="error-message" class="error-msg"></div>
+        </section>
+
+        <!-- Results Analysis Dashboard (Initially Hidden) -->
+        <section id="results-section" class="results-section" style="display: none;">
+            
+            <div class="cards-layout">
+                <!-- Legal Entities Result Card -->
+                <div class="result-card glass-panel fade-in delay-1">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px; color:#10b981;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        Key Entities Extracted
+                    </h3>
+                    <div class="entities-container" id="entities-output">
+                        <!-- Entity rows injected via vanilla JS -->
+                    </div>
+                </div>
+
+                <!-- Clauses Classification Result Card -->
+                <div class="result-card glass-panel fade-in delay-2">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px; color:#4f46e5;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Major Clause Classification
+                    </h3>
+                    <div class="clauses-container" id="clauses-output">
+                        <!-- Clause items injected via vanilla JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- OCR/Raw Text Output Card -->
+            <div class="full-width-card glass-panel fade-in delay-3">
+                <h3>Extracted Contract Text</h3>
+                <div class="text-output" id="extracted-text-output">
+                    <!-- Complete extracted text displayed here -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Connect Vanilla JS File -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
